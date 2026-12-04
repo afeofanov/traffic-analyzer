@@ -7,13 +7,15 @@
 - **Round:** `<N>/3`
 - **Verdict:** `approved` | `changes_requested`
 
-## Blocking findings
+## Blockers (hard)
 
 1. ...
 
-## Non-blocking findings
+## Open questions (non-blocking)
 
 1. ...
+
+> После 3-го круга: blockers → `escalated`; open questions → `open-questions.md`, движение продолжается.
 
 ## Evidence
 

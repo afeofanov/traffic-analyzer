@@ -41,6 +41,8 @@ REQUIRED = {
     "reviewer",
     "gates",
     "artifacts",
+    "blockers",
+    "open_questions",
     "history",
     "escalated",
     "updated_at",
@@ -98,6 +100,23 @@ def main(argv: list[str]) -> int:
             if status not in GATE_STATUSES:
                 fail(errors, f"gates.{gate} должен быть одним из {sorted(GATE_STATUSES)}, получено {status!r}")
 
+    finding_statuses = {"open", "deferred", "resolved", "accepted"}
+    for key in ("blockers", "open_questions"):
+        items = data.get(key)
+        if not isinstance(items, list):
+            fail(errors, f"{key} должен быть массивом")
+            continue
+        for index, item in enumerate(items):
+            if not isinstance(item, dict):
+                fail(errors, f"{key}[{index}] должен быть объектом")
+                continue
+            for field in ("id", "text", "source", "status", "created_at"):
+                if field not in item:
+                    fail(errors, f"{key}[{index}] отсутствует поле {field}")
+            status = item.get("status")
+            if status not in finding_statuses:
+                fail(errors, f"{key}[{index}].status недопустим: {status!r}")
+
     history = data.get("history")
     if not isinstance(history, list):
         fail(errors, "history должен быть массивом")
@@ -122,6 +141,7 @@ def main(argv: list[str]) -> int:
     print(f"  review_round: {data['review_round']}/3")
     print(f"  test_round: {data['test_round']}/3")
     print(f"  G1: {data['gates']['G1']}  G2: {data['gates']['G2']}")
+    print(f"  blockers: {len(data.get('blockers', []))}  open_questions: {len(data.get('open_questions', []))}")
     print(f"  escalated: {data['escalated']}")
     return 0
 

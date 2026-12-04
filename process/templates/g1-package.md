@@ -26,8 +26,13 @@
 - порядок работ:
 - оценка сложности:
 
+## Blockers
+
+- должно быть пусто; иначе G1 не выносится.
+
 ## Open questions
 
+- `open-questions.md`
 1. ...
 
 ## Decision
