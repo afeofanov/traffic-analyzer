@@ -1,0 +1,28 @@
+{
+  "change": "distributed-traffic-analyzer",
+  "phase": "intake",
+  "review_round": 0,
+  "test_round": 0,
+  "max_rounds": 7,
+  "author": "A1",
+  "reviewer": "A2",
+  "gates": {
+    "G1": "pending",
+    "G2": "pending"
+  },
+  "artifacts": {
+    "proposal": "openspec/changes/distributed-traffic-analyzer/proposal.md",
+    "specs": "openspec/changes/distributed-traffic-analyzer/specs/",
+    "architecture": "openspec/changes/distributed-traffic-analyzer/architecture.md",
+    "design": "openspec/changes/distributed-traffic-analyzer/design.md",
+    "tasks": "openspec/changes/distributed-traffic-analyzer/tasks.md",
+    "test_plan": "process/runs/distributed-traffic-analyzer/tests/test-plan.md",
+    "test_report_r1": "process/runs/distributed-traffic-analyzer/tests/test-report-r1.md",
+    "test_report_r2": "process/runs/distributed-traffic-analyzer/tests/test-report-r2.md",
+    "decision_brief": "process/runs/distributed-traffic-analyzer/decision-brief.md"
+  },
+  "history": [],
+  "escalated": false,
+  "updated_at": "2026-12-04T00:00:00Z",
+  "notes": "Скопируйте в process/state.json и заполните под текущий change."
+}

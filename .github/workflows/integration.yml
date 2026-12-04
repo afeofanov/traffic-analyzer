@@ -1,0 +1,47 @@
+name: integration
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: integration tests
+    if: ${{ hashFiles('go.mod') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - run: go mod download
+      - name: Run integration tests
+        run: go test -tags=integration ./... -count=1 -timeout=30m -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-logs
+          path: |
+            **/*.log
+            process/runs/**/tests/*.md
+
+  real-proxies:
+    name: real proxies (manual)
+    if: ${{ github.event_name == 'workflow_dispatch' && hashFiles('scripts/e2e/real-proxies.sh') != '' }}
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run real proxy E2E
+        run: ./scripts/e2e/real-proxies.sh
+        env:
+          E2E_PROXY_SECRET: ${{ secrets.E2E_PROXY_SECRET }}
+          E2E_PROXY_ADDRESS: ${{ secrets.E2E_PROXY_ADDRESS }}

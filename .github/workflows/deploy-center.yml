@@ -1,0 +1,80 @@
+name: deploy-center
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Deploy to production"
+        type: boolean
+        required: true
+        default: false
+      ref:
+        description: "Git ref to deploy"
+        type: string
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: deploy center
+    if: ${{ inputs.confirm && hashFiles('go.mod') != '' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: Build center
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -trimpath -ldflags="-s -w" -o dist/traffic-analyzer-center ./cmd/center
+
+      - name: Install SSH key
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.CENTER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.CENTER_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload and restart
+        env:
+          CENTER_HOST: ${{ secrets.CENTER_HOST }}
+          CENTER_USER: ${{ secrets.CENTER_USER }}
+          CENTER_HEALTH_URL: ${{ secrets.CENTER_HEALTH_URL }}
+        run: |
+          scp dist/traffic-analyzer-center "${CENTER_USER}@${CENTER_HOST}:/opt/traffic-analyzer-center/traffic-analyzer-center.new"
+          ssh "${CENTER_USER}@${CENTER_HOST}" "
+            set -e
+            cd /opt/traffic-analyzer-center
+            cp -f traffic-analyzer-center traffic-analyzer-center.prev || true
+            mv traffic-analyzer-center.new traffic-analyzer-center
+            chmod +x traffic-analyzer-center
+            systemctl restart traffic-analyzer-center
+            sleep 2
+            curl -fsS '${CENTER_HEALTH_URL}' >/dev/null
+          "
+
+      - name: Rollback on failure
+        if: failure()
+        env:
+          CENTER_HOST: ${{ secrets.CENTER_HOST }}
+          CENTER_USER: ${{ secrets.CENTER_USER }}
+        run: |
+          ssh "${CENTER_USER}@${CENTER_HOST}" "
+            set -e
+            cd /opt/traffic-analyzer-center
+            if [ -f traffic-analyzer-center.prev ]; then
+              mv -f traffic-analyzer-center.prev traffic-analyzer-center
+              chmod +x traffic-analyzer-center
+              systemctl restart traffic-analyzer-center
+            fi
+          "

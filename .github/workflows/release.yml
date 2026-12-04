@@ -1,0 +1,64 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: build ${{ matrix.goos }}/${{ matrix.goarch }}
+    if: ${{ hashFiles('go.mod') != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { goos: linux, goarch: amd64, ext: "" }
+          - { goos: linux, goarch: arm64, ext: "" }
+          - { goos: windows, goarch: amd64, ext: ".exe" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: Build
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          mkdir -p dist
+          if [ -d cmd/agent ]; then
+            go build -trimpath -ldflags="-s -w" -o "dist/traffic-analyzer-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}" ./cmd/agent
+          fi
+          if [ -d cmd/center ]; then
+            go build -trimpath -ldflags="-s -w" -o "dist/traffic-analyzer-center-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}" ./cmd/center
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/*
+
+  release:
+    name: github release
+    needs: build
+    if: ${{ hashFiles('go.mod') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums and SBOM
+        run: |
+          find dist -type f -exec sha256sum {} \; > dist/SHA256SUMS
+          go version -m dist/* 2>/dev/null > dist/SBOM.txt || true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**/*
+          generate_release_notes: true

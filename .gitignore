@@ -1,0 +1,51 @@
+# Секреты — никогда не коммитить
+*.key
+*.pem
+*.cer
+*.crt
+.env
+.env.*
+traffic-analyzer/targets.json
+traffic-analyzer/.env
+traffic-analyzer/logs/
+
+# Исторические материалы (не часть нового Go-проекта)
+audit/
+traffic-analyzer/
+
+# Runtime-данные
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+logs/
+audit/*.log
+process/state.json
+process/runs/
+
+# Сборка
+bin/
+dist/
+*.exe
+*.apk
+*.aar
+*.so
+*.dylib
+*.test
+coverage.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ОС и редакторы
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Временное
+/tmp/

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/afeofanov/traffic-analyzer/process/state.schema.json",
+  "title": "traffic-analyzer process state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "change",
+    "phase",
+    "review_round",
+    "test_round",
+    "max_rounds",
+    "author",
+    "reviewer",
+    "gates",
+    "artifacts",
+    "history",
+    "escalated",
+    "updated_at"
+  ],
+  "properties": {
+    "change": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ID OpenSpec change."
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "analyst_draft",
+        "analyst_review",
+        "architect_draft",
+        "architect_review",
+        "g1_pending",
+        "g1_approved",
+        "dev_assign",
+        "dev_draft",
+        "dev_review",
+        "test_plan_draft",
+        "test_plan_review",
+        "test_round_1",
+        "test_round_2",
+        "g2_pending",
+        "g2_approved",
+        "released",
+        "escalated"
+      ]
+    },
+    "review_round": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "description": "Текущий круг ревью. Максимум 7."
+    },
+    "test_round": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "description": "Текущий круг тестирования. Максимум 7."
+    },
+    "max_rounds": {
+      "type": "integer",
+      "const": 7
+    },
+    "author": {
+      "type": "string",
+      "description": "Роль-автор текущего артефакта: A1, R1, D1, D2, T1."
+    },
+    "reviewer": {
+      "type": "string",
+      "description": "Роль-проверяющий: A2, R2, D1, D2, T2."
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["G1", "G2"],
+      "properties": {
+        "G1": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "G2": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal": { "type": "string" },
+        "specs": { "type": "string" },
+        "architecture": { "type": "string" },
+        "design": { "type": "string" },
+        "tasks": { "type": "string" },
+        "test_plan": { "type": "string" },
+        "test_report_r1": { "type": "string" },
+        "test_report_r2": { "type": "string" },
+        "decision_brief": { "type": "string" }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ts", "phase", "action"],
+        "properties": {
+          "ts": { "type": "string" },
+          "phase": { "type": "string" },
+          "role": { "type": "string" },
+          "action": { "type": "string" },
+          "round": { "type": "integer", "minimum": 0, "maximum": 7 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "escalated": {
+      "type": "boolean"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
