@@ -9,9 +9,21 @@ permissions:
   contents: write
 
 jobs:
+  detect:
+    name: detect project files
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.files.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: files
+        run: |
+          echo "go=$([ -f go.mod ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   build:
     name: build ${{ matrix.goos }}/${{ matrix.goarch }}
-    if: ${{ hashFiles('go.mod') != '' }}
+    needs: detect
+    if: ${{ needs.detect.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -46,10 +58,13 @@ jobs:
 
   release:
     name: github release
-    needs: build
-    if: ${{ hashFiles('go.mod') != '' }}
+    needs: [detect, build]
+    if: ${{ needs.detect.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
       - uses: actions/download-artifact@v4
         with:
           path: dist

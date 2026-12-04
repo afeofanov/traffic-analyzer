@@ -11,9 +11,23 @@ permissions:
   contents: read
 
 jobs:
+  detect:
+    name: detect project files
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.files.outputs.go }}
+      real: ${{ steps.files.outputs.real }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: files
+        run: |
+          echo "go=$([ -f go.mod ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "real=$([ -f scripts/e2e/real-proxies.sh ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   integration:
     name: integration tests
-    if: ${{ hashFiles('go.mod') != '' }}
+    needs: detect
+    if: ${{ needs.detect.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -35,7 +49,8 @@ jobs:
 
   real-proxies:
     name: real proxies (manual)
-    if: ${{ github.event_name == 'workflow_dispatch' && hashFiles('scripts/e2e/real-proxies.sh') != '' }}
+    needs: detect
+    if: ${{ github.event_name == 'workflow_dispatch' && needs.detect.outputs.real == 'true' }}
     runs-on: [self-hosted, linux]
     timeout-minutes: 60
     steps:

@@ -18,9 +18,23 @@ permissions:
   contents: read
 
 jobs:
+  detect:
+    name: detect project files
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.files.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - id: files
+        run: |
+          echo "go=$([ -f go.mod ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   deploy:
     name: deploy center
-    if: ${{ inputs.confirm && hashFiles('go.mod') != '' }}
+    needs: detect
+    if: ${{ inputs.confirm && needs.detect.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
