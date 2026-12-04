@@ -50,18 +50,18 @@
     "review_round": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 7,
-      "description": "Текущий круг ревью. Максимум 7."
+      "maximum": 3,
+      "description": "Текущий круг ревью. Максимум 3."
     },
     "test_round": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 7,
-      "description": "Текущий круг тестирования. Максимум 7."
+      "maximum": 3,
+      "description": "Текущий круг тестирования. Максимум 3."
     },
     "max_rounds": {
       "type": "integer",
-      "const": 7
+      "const": 3
     },
     "author": {
       "type": "string",
@@ -112,7 +112,7 @@
           "phase": { "type": "string" },
           "role": { "type": "string" },
           "action": { "type": "string" },
-          "round": { "type": "integer", "minimum": 0, "maximum": 7 },
+          "round": { "type": "integer", "minimum": 0, "maximum": 3 },
           "note": { "type": "string" }
         }
       }

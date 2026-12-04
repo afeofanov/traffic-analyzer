@@ -1,7 +1,7 @@
 # Test Report R<N>
 
 - **Change:** `<change>`
-- **Round:** `<N>/7`
+- **Round:** `<N>/3`
 - **Tester:** `<T1|T2>`
 - **Build/ref:** `<commit|tag>`
 

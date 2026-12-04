@@ -2,8 +2,8 @@
 
 - **Change:** `<change>`
 - **Phase:** `<phase>`
-- **Review rounds:** `<N>/7`
-- **Test rounds:** `<N>/7`
+- **Review rounds:** `<N>/3`
+- **Test rounds:** `<N>/3`
 
 ## Unresolved
 
