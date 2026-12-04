@@ -39,4 +39,5 @@
 - Замечания — конкретные и проверяемые.
 - Отделяй blocking от non-blocking.
 - При `approved` явно напиши, что артефакт заморожен.
-- Максимум 3 круга; после 3-го Coordinator эскалирует.
+- Разделяй findings на `blocker` и `open question`.
+- После 3-го: blockers → `escalated`; open questions → `open-questions.md`, движение продолжается.

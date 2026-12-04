@@ -19,8 +19,11 @@
     "test_plan": "process/runs/distributed-traffic-analyzer/tests/test-plan.md",
     "test_report_r1": "process/runs/distributed-traffic-analyzer/tests/test-report-r1.md",
     "test_report_r2": "process/runs/distributed-traffic-analyzer/tests/test-report-r2.md",
-    "decision_brief": "process/runs/distributed-traffic-analyzer/decision-brief.md"
+    "decision_brief": "process/runs/distributed-traffic-analyzer/decision-brief.md",
+    "open_questions": "process/runs/distributed-traffic-analyzer/open-questions.md"
   },
+  "blockers": [],
+  "open_questions": [],
   "history": [],
   "escalated": false,
   "updated_at": "2026-12-04T00:00:00Z",

@@ -5,7 +5,11 @@
 - **Review rounds:** `<N>/3`
 - **Test rounds:** `<N>/3`
 
-## Unresolved
+## Hard blockers
+
+1. ...
+
+## Open questions (not blocking)
 
 1. ...
 

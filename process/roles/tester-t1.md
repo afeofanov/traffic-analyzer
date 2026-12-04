@@ -43,4 +43,5 @@
 
 - Не меняй specs и production-код.
 - Не скрывай упавшие тесты.
-- Максимум 3 круга; после 3-го Coordinator эскалирует.
+- Разделяй дефекты на `blocker` и `open question`/некритичные.
+- После 3-го: blockers → `escalated`; open questions и некритичные дефекты → `open-questions.md`, движение продолжается.

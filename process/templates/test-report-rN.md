@@ -20,9 +20,11 @@
 
 ## Defects
 
-| ID | Severity | Описание | Воспроизведение |
-|---|---|---|---|
-| ... | critical/high/medium/low | ... | ... |
+| ID | Severity | Classification | Описание | Воспроизведение |
+|---|---|---|---|---|
+| ... | critical/high/medium/low | blocker/question | ... | ... |
+
+> После 3-го круга: blockers → `escalated`; questions и некритичные дефекты → `open-questions.md` и G2.
 
 ## Coverage
 
