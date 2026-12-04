@@ -16,22 +16,30 @@
 
 | Роль | Модель | Ответственность |
 |---|---|---|
-| **Coordinator** | `opencode-go/qwen4-max` | оркестрация, state, gates, отчёты; не пишет код/спеки/тесты |
-| **Analyst A1** | `opencode-go/deepseek-v4-pro` | пишет `proposal.md` и `specs/*` |
-| **Analyst A2** | `opencode-go/kimi-k3.1-pro` | проверяет и валидирует требования |
-| **Architect R1** | `opencode-go/gpt-6-luna` | пишет `architecture.md` и `design.md` |
-| **Architect R2** | `opencode-go/gemini-4-argon` | проверяет и валидирует архитектуру/дизайн |
-| **Developer D1** | `opencode-go/kimi-k3.1-pro` | простые задачи (сложность 1–2), ревью D2 |
-| **Developer D2** | `opencode-go/deepseek-v4-pro` | сложные задачи (3–5), ревью D1 |
-| **Tester T1** | `opencode-go/gpt-6-luna` | тест-планы, круг тестирования 1 |
-| **Tester T2** | `opencode-go/grok-4.7` | валидация тест-планов, adversarial-круг 2 |
+| **Coordinator** | `opencode-go/deepseek-v4.1-flash#max` | оркестрация, state, gates, отчёты; не пишет код/спеки/тесты |
+| **Analyst A1** | `opencode-go/deepseek-v4-pro#max` | пишет `proposal.md` и `specs/*` |
+| **Analyst A2** | `opencode-go/gpt-6-luna#max` | проверяет и валидирует требования |
+| **Architect R1** | `opencode-go/qwen4-max#high` | пишет `architecture.md` и `design.md` |
+| **Architect R2** | `opencode-go/deepseek-v4-pro#high` | проверяет и валидирует архитектуру/дизайн |
+| **Developer D1** | `opencode-go/deepseek-v4-pro#max` | простые задачи (сложность 1–2), ревью D2 |
+| **Developer D2** | `opencode-go/kimi-k3.1-pro#max` | сложные задачи (3–5), ревью D1 |
+| **Tester T1** | `opencode-go/deepseek-v4.1-flash#max` | тест-планы, круг тестирования 1 |
+| **Tester T2** | `opencode-go/grok-4.7#xhigh` | валидация тест-планов, adversarial-круг 2 |
 | **Владелец** | — | идея, G1, G2 |
+
+Пары:
+- Analyst: DeepSeek V4 Pro ↔ GPT-6 Luna
+- Architect: Qwen4 Max ↔ DeepSeek V4 Pro
+- Developer: DeepSeek V4 Pro ↔ Kimi K3.1 Pro
+- Tester: DeepSeek V4.1 Flash ↔ Grok 4.7
 
 Правила моделей:
 - автор и проверяющий в паре — разные модели;
+- варианты: `#max` для критических артефактов, `#high` для обычных, `#low/#medium` для простых задач;
+- Coordinator: `deepseek-v4.1-flash#max`; при сбоях оркестрации fallback — `deepseek-v4-pro#max`;
 - для сложности 4–5 к ревью D2 подключается Architect R2;
-- при лимитах Go использовать `opencode-go/deepseek-v4.1-flash` и `opencode-go/qwen3.8-flash` для простых задач;
-- пайплайн последовательный, без параллельных пар.
+- пайплайн последовательный, без параллельных пар;
+- при лимитах Go — пауза и продолжение после сброса; free-модели только как fallback.
 
 ## 3. State machine
 
