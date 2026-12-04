@@ -3,7 +3,7 @@
   "phase": "intake",
   "review_round": 0,
   "test_round": 0,
-  "max_rounds": 7,
+  "max_rounds": 3,
   "author": "A1",
   "reviewer": "A2",
   "gates": {

@@ -45,19 +45,19 @@ subagent(
 ## Фазы
 
 1. `intake` — создать change, заполнить state, записать идею.
-2. `analyst_draft` → A1; `analyst_review` → A2; фиксы — A1; до 7 кругов.
-3. `architect_draft` → R1; `architect_review` → R2; фиксы — R1; до 7 кругов.
+2. `analyst_draft` → A1; `analyst_review` → A2; фиксы — A1; до 3 кругов.
+3. `architect_draft` → R1; `architect_review` → R2; фиксы — R1; до 3 кругов.
 4. `g1_pending` — собрать `g1-package.md`, остановиться и ждать владельца.
-5. `dev_assign` — оценить сложность, выбрать D1/D2; `dev_draft` → автор; `dev_review` → второй; до 7 кругов.
-6. `test_plan_draft` → T1; `test_plan_review` → T2; фиксы — T1; до 7 кругов.
-7. `test_round_1` → T1; `test_round_2` → T2; при дефектах — фикс и новый круг; до 7 кругов.
+5. `dev_assign` — оценить сложность, выбрать D1/D2; `dev_draft` → автор; `dev_review` → второй; до 3 кругов.
+6. `test_plan_draft` → T1; `test_plan_review` → T2; фиксы — T1; до 3 кругов.
+7. `test_round_1` → T1; `test_round_2` → T2; при дефектах — фикс и новый круг; до 3 кругов.
 8. `g2_pending` — собрать `g2-package.md`, остановиться и ждать владельца.
 9. `released` — тег, release workflow, архивация change.
 
 ## Жёсткие правила
 
 - Максимум **7** кругов ревью и **7** кругов тестирования.
-- При `review_round > 7` или `test_round > 7` — только `escalated`.
+- При `review_round > 3` или `test_round > 3` — только `escalated`.
 - G1 и G2 меняет только владелец.
 - Не редактируй артефакты ролей.
 - Не обходи gate-точки.
@@ -88,7 +88,7 @@ python3 process/scripts/validate_state.py process/state.json
 
 ## Эскалация
 
-После 7-го круга с замечаниями:
+После 3-го круга с замечаниями:
 1. `phase = "escalated"`, `escalated = true`;
 2. `decision-brief.md` с unresolved items, вариантами и рекомендацией;
 3. остановка до решения владельца.

@@ -25,7 +25,7 @@
 
 ## Ревью
 
-- Round: `<N>/7`
+- Round: `<N>/3`
 - Review report: `process/runs/<change>/dev/review-r<N>.md`
 - Blocking findings закрыты: да/нет
 

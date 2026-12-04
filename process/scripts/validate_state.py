@@ -79,15 +79,15 @@ def main(argv: list[str]) -> int:
         fail(errors, f"недопустимая фаза: {phase!r}")
 
     max_rounds = data.get("max_rounds")
-    if max_rounds != 7:
-        fail(errors, f"max_rounds должен быть 7, получено {max_rounds!r}")
+    if max_rounds != 3:
+        fail(errors, f"max_rounds должен быть 3, получено {max_rounds!r}")
 
     for key in ("review_round", "test_round"):
         value = data.get(key)
         if not isinstance(value, int) or isinstance(value, bool):
             fail(errors, f"{key} должен быть целым числом, получено {value!r}")
-        elif value < 0 or value > 7:
-            fail(errors, f"{key} должен быть в диапазоне 0..7, получено {value}")
+        elif value < 0 or value > 3:
+            fail(errors, f"{key} должен быть в диапазоне 0..3, получено {value}")
 
     gates = data.get("gates")
     if not isinstance(gates, dict):
@@ -119,8 +119,8 @@ def main(argv: list[str]) -> int:
     print(f"OK: {path}")
     print(f"  change: {data['change']}")
     print(f"  phase: {data['phase']}")
-    print(f"  review_round: {data['review_round']}/7")
-    print(f"  test_round: {data['test_round']}/7")
+    print(f"  review_round: {data['review_round']}/3")
+    print(f"  test_round: {data['test_round']}/3")
     print(f"  G1: {data['gates']['G1']}  G2: {data['gates']['G2']}")
     print(f"  escalated: {data['escalated']}")
     return 0

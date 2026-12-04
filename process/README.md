@@ -39,4 +39,4 @@ python3 process/scripts/validate_state.py process/state.json
 python3 process/scripts/validate_state.py process/state.json
 ```
 
-Проверяет обязательные поля, допустимые фазы, лимиты кругов (0–7), статусы gate-точек и историю.
+Проверяет обязательные поля, допустимые фазы, лимиты кругов (0–3), статусы gate-точек и историю.
